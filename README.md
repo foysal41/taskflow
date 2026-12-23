@@ -31,11 +31,11 @@ Browser-এ <http://localhost:9000> খুললে এই JSON দেখতে 
 
 ## কোন ভিডিওতে কী হবে
 
-| ভিডিও | এই project-এ যা হবে |
-|---|---|
-| 18-3 | starter pack খোলা, `bun install`, প্রথম run |
-| 18-4 | Biome যোগ করা (format ও lint) |
-| 18-5 | async refresher (আলাদা playground file) |
+| ভিডিও     | এই project-এ যা হবে                                      |
+| --------- | ------------------------------------------------------- |
+| 18-3      | starter pack খোলা, `bun install`, প্রথম run               |
+| 18-4      | Biome যোগ করা (format ও lint)                            |
+| 18-5      | async refresher (আলাদা playground file)                   |
 | 18-6 থেকে | Drizzle install, database connection, schema, migration |
 
 18-11 এর শেষে project যেমন দাঁড়ায়, সেটা দেখতে চাইলে: [L2B8-taskflow-module-18-finished](https://github.com/Apollo-Level2-Web-Dev/L2B8-taskflow-module-18-finished)
