@@ -1,10 +1,18 @@
 import { z } from "zod";
+import { createUserSchema } from "../modules/user/user.validation";
 
 
-const nameSchema = z.string()
 
-const result = nameSchema.safeParse(123)
-console.log(result.error?.issues)
+const result = createUserSchema.safeParse({
+    name: " ",
+    age: -5,
+    email: "abc"
+})
+
+if(!result.success){
+    console.log("message: " , result.error.issues[0]?.message)
+    console.log("error" , z.flattenError(result.error))
+}
 
 
 // 1. module : 19.5-5  e 7:00s e bolchen Service er moddhe red slip diya pathate parben then safeParse use kora. 
