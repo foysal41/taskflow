@@ -41,8 +41,6 @@ export const updateUser = async (id:number,payload: Partial<NewUser>) => {
         }
     }
 
-
-
     const updated = await userRepository.update(id, payload)
     if(!updated) {
         return {

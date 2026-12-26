@@ -54,20 +54,34 @@ export const getUserById = async(req:Request, res:Response) => {
 
 export const updateUserById = async(req:Request, res:Response) => {
     const id = Number(req.params.id)
-    const user = await userService.getUserById(id)
-    if(!user) {
-        res.status(404).json({
+    const result = await userService.updateUser(id, req.body)
+    if(!result.ok) {
+        const statusCode = result.reason === "Not_found" ? 404 : 409
+        res.status(statusCode).json({
             success: false,
-            message: "User Not Found",
-            data: user
+            message: result.error
         })
-
-        return 
     }
 
     res.status(200).json({
         success: true,
         message: "User data Update successfully",
-        data: user
+        data: result.data
+    })
+}
+
+
+export const deleteUser = async(req:Request, res:Response)=> {
+    const id = Number(req.params.id)
+    const user = await userService.deleteUser(id)
+    if(!user) {
+        res.status(404).json({success: false, message: "User Not Found"})
+        return
+    }
+
+    res.status(200).json({
+        success: true,
+        message: "User deleted successfully",
+        data: user,
     })
 }
