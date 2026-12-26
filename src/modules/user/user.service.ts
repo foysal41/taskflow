@@ -57,3 +57,6 @@ export const updateUser = async (id:number,payload: Partial<NewUser>) => {
 }
 
 
+export const deleteUser = (id: number) => {
+    return userRepository.remove(id)
+}
