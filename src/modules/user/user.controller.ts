@@ -50,3 +50,24 @@ export const getUserById = async(req:Request, res:Response) => {
         data: user,
     })
 }
+
+
+export const updateUserById = async(req:Request, res:Response) => {
+    const id = Number(req.params.id)
+    const user = await userService.getUserById(id)
+    if(!user) {
+        res.status(404).json({
+            success: false,
+            message: "User Not Found",
+            data: user
+        })
+
+        return 
+    }
+
+    res.status(200).json({
+        success: true,
+        message: "User data Update successfully",
+        data: user
+    })
+}
