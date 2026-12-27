@@ -1,31 +1,22 @@
 import { Request, Response } from "express";
 import * as userService from "./user.service"
-import { createUserSchema } from "./user.validation";
-import { z } from "zod";
+
+
 
 
 export const createUser = async(req:Request, res:Response) => {
-    const parsed = createUserSchema.safeParse(req.body)
-    if(!parsed.success){
-        res.status(400).json({
+    const result = await userService.createUser(req.body)
+    if(!result.ok) {
+        res.status(409).json({
             success: false,
-            message: parsed.error.issues[0]?.message ?? "Validation Failed",
-            error: z.flattenError(parsed.error)
+            message: result.error
         })
         return 
     }
-    const result = await userService.createUser(parsed.data)
-    if(!result.ok) {
-        res.status(409).json({
-            success: false, 
-            message: result.error
-        })
-        return
-    }
 
     res.status(201).json({
-        success: true,
-        message: "User created successfully",
+        success: true, 
+        message : "User created successfully",
         data: result.data
     })
 }
