@@ -28,3 +28,10 @@ app.get("/", (_req: Request, res: Response) => {
 
 
 app.use("/api/users", userRoutes)
+
+// Not Found Middleware
+app.use((_req: Request, res: Response)=>{
+	res.status(404).json({
+		message: "Route not found"
+	})
+})
