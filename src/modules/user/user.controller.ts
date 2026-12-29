@@ -63,6 +63,7 @@ export const updateUserById = async(req:Request, res:Response) => {
             success: false,
             message: result.error
         })
+
     }
 
     res.status(200).json({
