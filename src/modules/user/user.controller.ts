@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import * as userService from "./user.service"
-import { sendResponse } from "../../utilits/sendResponse";
+import { sendResponse } from "@/utilits/sendResponse";
+
 
 
 
