@@ -1,0 +1,14 @@
+import { integer, pgTable, primaryKey } from 'drizzle-orm/pg-core';
+import { todosTable } from './todos';
+import { tagsTable } from './tags';
+
+
+
+export const todosTagsTable = pgTable("todo_tags" , {
+    todoId: integer("todo_id").notNull().references(()=> todosTable.id, { onDelete: "cascade"}),
+    tagId : integer("tag_id").notNull().references(()=> tagsTable.id, {onDelete:"cascade"})
+}, (t)=>[primaryKey({columns:[t.tagId, t.tagId]})])
+
+
+export type TodoTag = typeof todosTagsTable.$inferSelect
+export type NewTodoTag = typeof todosTagsTable.$inferInsert
