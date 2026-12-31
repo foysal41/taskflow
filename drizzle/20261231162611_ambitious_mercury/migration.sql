@@ -25,7 +25,7 @@ CREATE TABLE "todos" (
 CREATE TABLE "todo_tags" (
 	"todo_id" integer NOT NULL,
 	"tag_id" integer,
-	CONSTRAINT "todo_tags_pkey" PRIMARY KEY("tag_id","tag_id")
+	CONSTRAINT "todo_tags_pkey" PRIMARY KEY("todo_id","tag_id")
 );
 --> statement-breakpoint
 CREATE INDEX "todos_user_id_idx" ON "todos" ("user_id");--> statement-breakpoint

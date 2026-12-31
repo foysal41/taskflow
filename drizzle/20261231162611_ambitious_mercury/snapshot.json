@@ -659,7 +659,7 @@
         "table": "todo_tags",
         "name": "todo_tags_pkey",
         "columns": [
-          "tag_id",
+          "todo_id",
           "tag_id"
         ],
         "nameExplicit": false,
