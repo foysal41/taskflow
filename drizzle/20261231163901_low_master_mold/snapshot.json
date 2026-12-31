@@ -1,0 +1,44 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "efebd16d-c0be-4f49-9e48-2011b2232a76",
+  "prevIds": [
+    "bd865988-3567-44d2-bb8c-5692b655acfb"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "todo_tags"
+      ],
+      "writes": [
+        "s|pk|public.todo_tags"
+      ],
+      "reads": [
+        "n|tbl|public.todo_tags",
+        "n|sch|public",
+        "n|col|public.todo_tags.todo_id",
+        "n|col|public.todo_tags.tag_id"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.todo_tags.tag_id.tag_id"
+      ],
+      "sqlHash": "62ac2ddc4d619497"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"todo_tags\",\"todo_tags_pkey\"]",
+      "set": {
+        "columns": [
+          "todo_id",
+          "tag_id"
+        ]
+      }
+    }
+  ]
+}
